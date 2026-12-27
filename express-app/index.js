@@ -1,12 +1,9 @@
 const express = require('express')
 const app = express()
 
-app.get('/', (req, res) => {
-  res.send('<h1>Hello World!</h1>')
+app.get('/', (_req, res) => {
+  res.type('text').send('DevOps with Docker: Express deployment is running.\n')
 })
 
-const PORT = 8080
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`)
-})
+const port = Number(process.env.PORT || 8080)
+app.listen(port, '0.0.0.0', () => console.log(`Server listening on port ${port}`))

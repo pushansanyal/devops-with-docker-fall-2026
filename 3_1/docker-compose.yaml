@@ -1,11 +1,11 @@
 services:
   app:
     image: ${DOCKERHUB_USERNAME}/dwd-express:latest
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["127.0.0.1:3000:8080"]
     labels:
       com.centurylinklabs.watchtower.enable: "true"
   watchtower:
     image: containrrr/watchtower
     command: --interval 60 --label-enable
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock:ro
