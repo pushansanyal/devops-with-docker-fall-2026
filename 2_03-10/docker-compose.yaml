@@ -25,7 +25,7 @@ services:
       POSTGRES_PASSWORD: course-local-password
     volumes:
       - ./database:/var/lib/postgresql/data
-  proxy:
+  nginx:
     image: nginx:alpine
     ports:
       - "8000:80"
