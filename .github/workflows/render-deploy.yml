@@ -5,15 +5,24 @@ on:
 permissions:
   contents: read
 jobs:
-  deploy:
+  verify-deployment:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: Trigger Render deployment
+      - name: Verify Render deployed this commit
         env:
-          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          APP_URL: https://dwd-express-pushan.onrender.com
+          EXPECTED_REVISION: ${{ github.sha }}
         run: |
-          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-            echo "::notice::Render deployment is not configured; set RENDER_DEPLOY_HOOK after creating the free service."
-            exit 1
-          fi
-          curl --fail --silent --show-error --output /dev/null --request POST "$RENDER_DEPLOY_HOOK"
+          for attempt in $(seq 1 90); do
+            response=$(curl --silent --show-error --fail --max-time 75 "$APP_URL/health" || true)
+            revision=$(printf '%s' "$response" | jq -r '.revision // empty' 2>/dev/null || true)
+            if [ "$revision" = "$EXPECTED_REVISION" ]; then
+              echo "Render is serving the expected commit."
+              exit 0
+            fi
+            echo "Waiting for Render deployment (attempt $attempt)."
+            sleep 8
+          done
+          echo "Render did not serve the expected commit in time."
+          exit 1

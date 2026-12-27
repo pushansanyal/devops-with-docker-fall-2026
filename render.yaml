@@ -5,4 +5,5 @@ services:
     plan: free
     dockerfilePath: ./express-app/Dockerfile
     dockerContext: ./express-app
-    autoDeploy: false
+    autoDeployTrigger: commit
+    healthCheckPath: /health
