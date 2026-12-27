@@ -1,0 +1,9 @@
+services:
+  dev:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - visits:/data
+      - ./app.py:/app/app.py:ro
+volumes:
+  visits:

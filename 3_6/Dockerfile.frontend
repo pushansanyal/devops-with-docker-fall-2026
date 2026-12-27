@@ -1,10 +1,12 @@
-FROM ubuntu:24.04
-WORKDIR /myapp
+FROM ubuntu:24.04 AS base
+FROM node:16-bullseye AS node-runtime
+FROM base
+COPY --from=node-runtime /usr/local/ /usr/local/
+WORKDIR /app
 COPY code/example-frontend/ .
 ARG REACT_APP_BACKEND_URL=http://localhost:8080
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
-ENV NODE_OPTIONS=--openssl-legacy-provider
-RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm && npm ci && npm run build && npm install -g serve && groupadd app && useradd -m -g app app && rm -rf src node_modules /var/lib/apt/lists/* /root/.npm
+RUN npm ci && npm run build && npm install -g serve@14 && groupadd app && useradd -m -g app app && rm -rf node_modules /root/.npm
 USER app
 EXPOSE 5000
 CMD ["serve","-s","build","-l","5000"]

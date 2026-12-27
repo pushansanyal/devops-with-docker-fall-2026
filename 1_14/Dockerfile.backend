@@ -1,9 +1,9 @@
 FROM golang:1.22-alpine
 WORKDIR /app
-COPY go.mod go.sum ./
+COPY 1_13/go.mod 1_13/go.sum ./
 RUN go mod download
-COPY . .
+COPY 1_13/ .
 RUN go build -o /app/server .
-ENV REQUEST_ORIGIN=http://localhost:5000
+ENV REQUEST_ORIGIN=http://localhost:5001
 EXPOSE 8080
 CMD ["/app/server"]
