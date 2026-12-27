@@ -4,8 +4,11 @@ services:
     ports: ["127.0.0.1:3000:8080"]
     labels:
       com.centurylinklabs.watchtower.enable: "true"
+      com.centurylinklabs.watchtower.scope: dwd-course-3-1
   watchtower:
-    image: containrrr/watchtower
-    command: --interval 60 --label-enable
+    image: nickfedor/watchtower:latest
+    command: --interval 60 --label-enable --scope dwd-course-3-1
+    labels:
+      com.centurylinklabs.watchtower.scope: dwd-course-3-1
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
