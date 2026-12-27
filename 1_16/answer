@@ -1,0 +1,3 @@
+https://dwd-express-pushan.onrender.com
+
+I deployed the containerized Express app to a free Render web service. Render builds the Dockerfile from the express-app directory of my GitHub repository and exposes the app on its public HTTPS address. The app listens on the PORT environment variable supplied by Render. I verified that the public URL returns HTTP 200.
