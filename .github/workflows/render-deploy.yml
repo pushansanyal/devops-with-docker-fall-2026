@@ -5,17 +5,23 @@ on:
 permissions:
   contents: read
 jobs:
-  verify-deployment:
+  deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Verify Render deployed this commit
+      - name: Trigger Render for this commit
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK"
+          curl --fail --silent --show-error --output /dev/null --get --data-urlencode "ref=$GITHUB_SHA" "$RENDER_DEPLOY_HOOK"
+      - name: Verify the deployed revision
         env:
           APP_URL: https://dwd-express-pushan.onrender.com
           EXPECTED_REVISION: ${{ github.sha }}
         run: |
           for attempt in $(seq 1 90); do
-            response=$(curl --silent --show-error --fail --max-time 75 "$APP_URL/health" || true)
+            response=$(curl --silent --fail --max-time 75 "$APP_URL/health" || true)
             revision=$(printf '%s' "$response" | jq -r '.revision // empty' 2>/dev/null || true)
             if [ "$revision" = "$EXPECTED_REVISION" ]; then
               echo "Render is serving the expected commit."
