@@ -1,0 +1,5 @@
+docker run -i --rm devopsdockeruh/pull_exercise
+Input: basics
+Give me the password: You found the correct password. Secret message is:
+"This is the secret message"
+

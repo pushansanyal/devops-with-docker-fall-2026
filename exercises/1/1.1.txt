@@ -1,0 +1,5 @@
+docker ps -a --filter label=course=devops-with-docker
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS                              PORTS     NAMES
+48ad70af875c   nginx:alpine   "/docker-entrypoint.…"   1 second ago    Up Less than a second               80/tcp    dwd-basics-3
+f84ab39fc2a6   nginx:alpine   "/docker-entrypoint.…"   1 second ago    Exited (0) Less than a second ago             dwd-basics-2
+496e9d367b35   nginx:alpine   "/docker-entrypoint.…"   2 seconds ago   Exited (0) Less than a second ago             dwd-basics-1

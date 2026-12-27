@@ -1,0 +1,10 @@
+docker run -dit --name dwd-deps ubuntu:24.04 sh -c 'while true; do echo "Input website:"; read website; echo "Searching.."; sleep 1; curl http://$website; done'
+docker exec dwd-deps sh -c "apt-get update && apt-get install -y curl"
+docker exec dwd-deps curl -I http://helsinki.fi
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.24.0
+Date: Sun, 27 Dec 2026 07:47:59 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://helsinki.fi/

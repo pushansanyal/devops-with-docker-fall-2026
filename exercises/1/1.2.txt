@@ -1,0 +1,4 @@
+Removed the three containers created for 1.1 with docker rm -f dwd-basics-1 dwd-basics-2 dwd-basics-3. Existing images and containers were preserved.
+
+docker ps -a --filter label=course=devops-with-docker
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
