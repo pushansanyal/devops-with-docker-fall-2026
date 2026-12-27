@@ -10,3 +10,7 @@ the live `/health` endpoint after each push. It waits for the deployed
 RENDER_GIT_COMMIT to match the GitHub commit SHA and fails if the new
 version does not become available. No deploy hook is required for this
 Git-backed integration.
+
+The first revision of the service was deployed from the Render dashboard.
+The service is now configured for automatic deployment on commit. The
+verification workflow checks the revision actually served by Render.
