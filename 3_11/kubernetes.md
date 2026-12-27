@@ -2,35 +2,51 @@
 
 ```mermaid
 flowchart TB
-  pc[Your computer: kubectl] -->|deployment instructions| api
-  internet[Internet client] -->|HTTP| ingress
-  subgraph cluster[Kubernetes Cluster]
-    api[API server and controllers]
-    ingress[Ingress controller]
-    web[Web Service]
-    game[Game Service]
-    ingress --> web
-    ingress --> game
-    subgraph node1[Host machine 1]
-      wp[Web Pod: web Container]
+  pc["Your computer: kubectl"]
+  client["Internet client"]
+  subgraph cluster["Kubernetes Cluster"]
+    api["API server"]
+    controllers["Controllers"]
+    scheduler["Scheduler"]
+    ingress["Ingress controller"]
+    web["Web Service"]
+    game["Game Service"]
+    dbsvc["Database Service"]
+    subgraph host1["Host machine 1"]
+      subgraph webpod["Web Pod"]
+        webcontainer["Web Container"]
+      end
     end
-    subgraph node2[Host machine 2]
-      gp[Game Pod: game Container]
+    subgraph host2["Host machine 2"]
+      subgraph gamepod["Game Pod"]
+        gamecontainer["Game Container"]
+      end
     end
-    subgraph node3[Host machine 3]
-      db[Database Pod: postgres Container]
-      vol[Persistent Volume]
-      db --> vol
+    subgraph host3["Host machine 3"]
+      subgraph dbpod["Database Pod"]
+        dbcontainer["PostgreSQL Container"]
+      end
+      volume["Persistent Volume"]
     end
-    api -.-> wp
-    api -.-> gp
-    api -.-> db
-    web --> wp
-    game --> gp
+    api -.-> controllers
+    api -.-> scheduler
+    scheduler -.-> webpod
+    scheduler -.-> gamepod
+    scheduler -.-> dbpod
+    ingress -->|HTTP web route| web
+    ingress -->|HTTP game route| game
+    web --> webcontainer
+    game --> gamecontainer
+    gamecontainer --> dbsvc
+    dbsvc --> dbcontainer
+    dbcontainer --> volume
   end
+  pc -->|deployment instructions| api
+  client -->|HTTP| ingress
 ```
 
-The API server receives deployment requests from kubectl. Controllers reconcile
-the desired state, and the scheduler assigns pods to hosts. The ingress
-controller routes HTTP traffic through Services to the application pods.
-The database pod stores its data on a persistent volume.
+kubectl sends deployment requests to the API server. Controllers reconcile
+the desired state and the scheduler assigns pods to hosts. The ingress
+controller routes incoming HTTP requests to the appropriate Service.
+Services direct traffic to containers in pods. The database stores its data
+on a persistent volume.

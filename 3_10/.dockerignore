@@ -1,0 +1,74 @@
+# agentic AI: 
+# NOTE, some of files used for coding with agentic AI may be useful to have in GitHub.
+# However, it is better just to allow those files needed in repository and block all other stuff
+# and avoid leaking sensitive information.
+**/.claude
+**/.gemini
+**/.cursor
+**/.specstory
+
+MEMORY.md
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependency directories
+node_modules/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# data backup
+backup
+
+# Docker build context exclusions
+.git
+.github
+documentation
+tests
+README.md
+.npmrc
