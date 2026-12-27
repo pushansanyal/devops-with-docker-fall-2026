@@ -11,14 +11,14 @@ services:
     environment:
       REQUEST_ORIGIN: http://localhost:8000
       REDIS_HOST: redis
-      POSTGRES_HOST: database
+      POSTGRES_HOST: db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: course-local-password
       POSTGRES_DATABASE: postgres
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-  database:
+  db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
