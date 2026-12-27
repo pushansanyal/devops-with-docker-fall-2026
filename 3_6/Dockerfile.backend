@@ -1,12 +1,8 @@
-FROM golang:1.22-alpine
-RUN addgroup -S app && adduser -S app -G app
-WORKDIR /app
-COPY code/example-backend/go.mod code/example-backend/go.sum ./
-RUN go mod download
+FROM golang:1.22
+WORKDIR /myproject
 COPY code/example-backend/ .
-RUN go build -o /app/server .
+RUN go mod download && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /server . && rm -rf /myproject && groupadd app && useradd -m -g app app
 ENV REQUEST_ORIGIN=http://localhost:5000
-ENV REQUEST_ORIGIN=http://localhost:5000
-EXPOSE 8080
 USER app
-CMD ["/app/server"]
+EXPOSE 8080
+CMD ["/server"]

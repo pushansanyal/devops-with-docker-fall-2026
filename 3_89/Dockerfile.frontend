@@ -3,7 +3,7 @@ WORKDIR /app
 COPY code/example-frontend/package*.json ./
 RUN npm ci
 COPY code/example-frontend/ .
-ARG REACT_APP_BACKEND_URL=/api
+ARG REACT_APP_BACKEND_URL=http://localhost:8080
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 RUN npm run build
 FROM nginxinc/nginx-unprivileged:1.27-alpine
